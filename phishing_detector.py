@@ -117,6 +117,23 @@ def calculate_risk_score(keywords, sensitive_info, suspicious_urls):
     return risk_score
 
 
+def classify_risk(risk_score):
+    if risk_score <= 2:
+        return "Low Risk"
+    elif risk_score <= 6:
+        return "Medium Risk"
+    else:
+        return "High Risk"
+
+def get_recommendation(risk_level):
+    if risk_level == "Low Risk":
+        return "The email appears to have few or no phishing indicators. Remain cautious when interacting with the email."
+    elif risk_level == "Medium Risk":
+        return "The email contains some potential phishing indicators. Verify the sender's authenticity and avoid clicking on any links or providing sensitive information."
+    else:
+        return "The email appears to be a high-risk phishing attempt. Avoid clicking links, downloading attachments, or providing personal information. Consider reporting the email."
+
+    
 def main():
     print("Welcome to the Phishing Email Detector!")
     print("---------------------------------")
@@ -169,9 +186,18 @@ def main():
             suspicious_urls
         )
 
+        risk_level = classify_risk(risk_score)
+        recommendation = get_recommendation(risk_level)
+
         print("\n---------------------------------")
+        print("Phishing Risk Analysis Results")
+        print("---------------------------------")
         print("Phishing Risk Score:", risk_score)
+        print("Phishing Risk Level:", risk_level)
+        print("\nRecommendation:", recommendation)
+        print("----------------------------------")
         print("Note: A higher score indicates a higher likelihood of the email being a phishing attempt.")
+        print("Note: This analysis does not guarantee that the email is safe or malicious.")
         print("----------------------------------")
 
 
