@@ -21,6 +21,31 @@ def detect_keywords(email):
     return detected_keywords
 
 
+def detect_sensitive_info(email):
+    sensitive_phrases = [
+        "verify your password",
+        "enter your password",
+        "confirm your password",
+        "social security number",
+        "credit card number",
+        "bank account number",
+        "confirm your identity",
+        "update your payment information",
+        "provide your personal information",
+        "enter your pin",
+        "provide your login credentials",
+        "confirm your billing information"
+   ]
+
+    detected_sensitive_info = []
+
+    for phrase in sensitive_phrases:
+        if phrase in email.lower():
+            detected_sensitive_info.append(phrase)
+
+    return detected_sensitive_info
+
+
 def main():
     print("Welcome to the Phishing Email Detector!")
     print("---------------------------------")
@@ -42,6 +67,16 @@ def main():
                 print("-", keyword)
         else:
             print("\nNo suspicious keywords detected. The email appears to be safe.")
-            
+
+        detected_sensitive_info = detect_sensitive_info(email)
+
+        if detected_sensitive_info:
+            print("\nWarning: Sensitive information requests detected:")
+
+            for phrase in detected_sensitive_info:
+                print("-", phrase)
+
+        else:
+            print("\nNo sensitive information requests detected. The email appears to be safe.")
 
 main()
