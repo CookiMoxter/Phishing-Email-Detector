@@ -1,3 +1,7 @@
+import re
+from urllib.parse import urlparse
+import ipaddress
+
 def detect_keywords(email):
     suspicious_keywords = [
         "urgent",
@@ -46,6 +50,61 @@ def detect_sensitive_info(email):
     return detected_sensitive_info
 
 
+def detect_suspicious_urls(email):
+    urls = re.findall(r'https?://[^\s<>"\']+', email, re.IGNORECASE)
+
+    suspicious_urls = []
+
+    shortened_domains = [
+        "bit.ly",
+        "tinyurl.com",
+        "t.co",
+        "is.gd",
+        "ow.ly"
+    ]
+
+    suspicious_words = [
+        "login",
+        "verify",
+        "password",
+        "secure",
+        "account",
+        "update",
+    ]
+
+    for url in urls:
+        url = url.rstrip(".,;!?)")
+        reasons = []
+
+        try:
+            parsed_url = urlparse(url)
+            domain = parsed_url.hostname or ""
+        except ValueError:
+            suspicious_urls.append((url, ["Invalid URL format"]))
+            continue
+
+        if parsed_url.scheme.lower() == "http":
+            reasons.append("Uses HTTP instead of HTTPS")
+
+        try:
+            ipaddress.ip_address(domain)
+            reasons.append("Uses an IP address instead of a domain name")
+        except ValueError:
+            pass
+
+        if domain in shortened_domains:
+            reasons.append("Uses a URL shortening service")
+
+        for word in suspicious_words:
+            if word in url.lower():
+                reasons.append("Contains suspicious word: " + word)
+
+        if reasons:
+            suspicious_urls.append((url, reasons))
+
+    return suspicious_urls
+
+
 def main():
     print("Welcome to the Phishing Email Detector!")
     print("---------------------------------")
@@ -78,5 +137,18 @@ def main():
 
         else:
             print("\nNo sensitive information requests detected. The email appears to be safe.")
+
+        suspicious_urls = detect_suspicious_urls(email)
+
+        if suspicious_urls:
+            print("\nWarning:Suspicious URLs detected:")
+
+            for url, reasons in suspicious_urls:
+                print("\nURL:", url)
+
+                for reason in reasons:
+                    print("-", reason)
+        else:
+            print("\nNo suspicious URLs detected. The email appears to be safe.")
 
 main()
