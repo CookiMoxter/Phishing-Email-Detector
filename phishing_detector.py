@@ -105,6 +105,18 @@ def detect_suspicious_urls(email):
     return suspicious_urls
 
 
+def calculate_risk_score(keywords, sensitive_info, suspicious_urls):
+    risk_score = 0
+
+    risk_score += len(keywords) * 1
+    risk_score += len(sensitive_info) * 3
+
+    for url, reasons in suspicious_urls:
+        risk_score += len(reasons) * 2
+
+    return risk_score
+
+
 def main():
     print("Welcome to the Phishing Email Detector!")
     print("---------------------------------")
@@ -150,5 +162,17 @@ def main():
                     print("-", reason)
         else:
             print("\nNo suspicious URLs detected. The email appears to be safe.")
+
+        risk_score = calculate_risk_score(
+            detected_keywords,
+            detected_sensitive_info,
+            suspicious_urls
+        )
+
+        print("\n---------------------------------")
+        print("Phishing Risk Score:", risk_score)
+        print("Note: A higher score indicates a higher likelihood of the email being a phishing attempt.")
+        print("----------------------------------")
+
 
 main()
