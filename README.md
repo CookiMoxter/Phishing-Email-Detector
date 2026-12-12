@@ -23,10 +23,10 @@ The project is currently under development
 - Email input and validation
 - Suspicious keyword and phrase detection
 - Case-insensitive text analysis
+- Sensitive information request detection
 
 ### Planned Features
 
-- Sensitive information request detection
 - Suspicious URL detection and analysis
 - Risk scoring system
 - Low, Medium, and High Risk classification
