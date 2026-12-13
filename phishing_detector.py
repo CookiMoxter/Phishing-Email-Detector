@@ -83,6 +83,10 @@ def detect_suspicious_urls(email):
             suspicious_urls.append((url, ["Invalid URL format"]))
             continue
 
+        if not domain:
+            suspicious_urls.append((url, ["Missing domain name"]))
+            continue
+
         if parsed_url.scheme.lower() == "http":
             reasons.append("Uses HTTP instead of HTTPS")
 
@@ -92,8 +96,10 @@ def detect_suspicious_urls(email):
         except ValueError:
             pass
 
-        if domain in shortened_domains:
-            reasons.append("Uses a URL shortening service")
+        for short_domain in shortened_domains:
+            if domain == short_domain or domain.endswith("." + short_domain):
+                reasons.append("Uses a URL shortening service")
+                break
 
         for word in suspicious_words:
             if word in url.lower():

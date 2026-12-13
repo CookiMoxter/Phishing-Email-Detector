@@ -379,15 +379,14 @@ disclaimer_label = tk.Label(
 
 disclaimer_label.pack(pady=(0, 15))
 
-window.bind(
-    "<Command-Return>",
-    lambda event: analyze_email()
-)
+def analyze_shortcut(event):
+    analyze_email()
+    return "break"
 
-window.bind(
-    "<Control-Return>",
-    lambda event: analyze_email()
-)
+if window.tk.call("tk", "windowingsystem") == "aqua":
+    email_input.bind("<Command-Return>", analyze_shortcut)
+
+email_input.bind("<Control-Return>", analyze_shortcut)
 
 email_input.focus_set()
 # window.mainloop() - Always at the bottom
