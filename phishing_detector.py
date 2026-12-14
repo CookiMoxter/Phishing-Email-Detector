@@ -1,7 +1,15 @@
+# Phishing Email Detector
+# Developer: Nicholas Dumlao
+# Course: CINF 505 - Software Engineering
+# University at Albany
+# Description: Analyzes email content for potential phishing indicators
+
 import re
 from urllib.parse import urlparse
 import ipaddress
 
+
+# Detect common phishing keywords in the email
 def detect_keywords(email):
     suspicious_keywords = [
         "urgent",
@@ -25,6 +33,7 @@ def detect_keywords(email):
     return detected_keywords
 
 
+# Identify requests for sensitive information
 def detect_sensitive_info(email):
     sensitive_phrases = [
         "verify your password",
@@ -50,6 +59,7 @@ def detect_sensitive_info(email):
     return detected_sensitive_info
 
 
+# Analyze URLs for suspicious characteristics
 def detect_suspicious_urls(email):
     urls = re.findall(r'https?://[^\s<>"\']+', email, re.IGNORECASE)
 
@@ -111,6 +121,7 @@ def detect_suspicious_urls(email):
     return suspicious_urls
 
 
+# Calculate the total risk score using weighted indicators
 def calculate_risk_score(keywords, sensitive_info, suspicious_urls):
     risk_score = 0
 
@@ -123,6 +134,7 @@ def calculate_risk_score(keywords, sensitive_info, suspicious_urls):
     return risk_score
 
 
+# Determine the risk level based on the total score
 def classify_risk(risk_score):
     if risk_score <= 2:
         return "Low Risk"
@@ -131,6 +143,8 @@ def classify_risk(risk_score):
     else:
         return "High Risk"
 
+
+# Provide security recommendations based on the risk level
 def get_recommendation(risk_level):
     if risk_level == "Low Risk":
         return "The email appears to have few or no phishing indicators. Remain cautious when interacting with the email."
@@ -207,5 +221,6 @@ def main():
         print("----------------------------------")
 
 
+# Run the command-line version of the application
 if __name__ == "__main__":
     main()

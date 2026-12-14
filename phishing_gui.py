@@ -1,3 +1,9 @@
+# Phishing Email Detector - Graphical User Interface
+# Developer: Nicholas Dumlao
+# Course: CINF 505 - Software Engineering
+# University at Albany
+# Description: Provides a graphical interface for phishing email analysis
+
 # Imports - Tkinter, ScrolledText and detection functions
 import tkinter as tk
 
@@ -12,7 +18,7 @@ from phishing_detector import (
     get_recommendation
 )
 
-# analyze_email() - Performs analysis and displays results
+# Performs analysis and displays results
 def analyze_email():
     email = email_input.get("1.0", tk.END).strip()
 
@@ -54,6 +60,7 @@ def analyze_email():
         fg=risk_color
     )
 
+# Detailed analysis results
     results_output.config(state=tk.NORMAL)
     results_output.delete("1.0", tk.END)
 
@@ -103,7 +110,7 @@ def analyze_email():
         fg="#15803D"
     )
 
-# reset_results() - Resets the results section
+# Resets the results section
 def reset_results():
     score_label.config(text="--")
 
@@ -116,14 +123,14 @@ def reset_results():
     results_output.delete("1.0", tk.END)
     results_output.config(state=tk.DISABLED)
 
-# clear_email() - Clears email content and results
+# Clears email content and results
 def clear_email():
     email_input.delete("1.0", tk.END)
     status_label.config(text="")
     reset_results()
     email_input.focus_set()
 
-# Application window - Window dimensions and background
+# Configure the main application window
 window = tk.Tk()
 
 window.title("Phishing Email Detector")
@@ -131,7 +138,7 @@ window.geometry("850x800")
 window.minsize(650, 700)
 window.configure(bg="#F1F5F9")
 
-# Title and subtitle - Application heading
+# Application header
 header_frame = tk.Frame(
     window,
     bg="#10243A"
@@ -159,9 +166,7 @@ subtitle_label = tk.Label(
 
 subtitle_label.pack(pady=(0, 20))
 
-# Email input box - Multiline text input
-
-# Email input box - Multiline text input
+# Email input section
 input_label = tk.Label(
     window,
     text="Enter Email Content",
@@ -200,7 +205,7 @@ email_input = ScrolledText(
 
 email_input.pack(fill="x", padx=30)
 
-# Buttons and status label - Analyze Email and Clear
+# Application buttons and shortcut instructions
 button_frame = tk.Frame(
     window,
     bg="#F1F5F9"
@@ -242,6 +247,7 @@ shortcut_label = tk.Label(
 
 shortcut_label.pack(side="right")
 
+# Application status messages
 status_label = tk.Label(
     window,
     text="",
@@ -252,7 +258,7 @@ status_label = tk.Label(
 
 status_label.pack(anchor="w", padx=30, pady=5)
 
-# Analysis results section - Score, risk level and detailed findings
+# Analysis results section
 results_label = tk.Label(
     window,
     text="Analysis Results",
@@ -263,7 +269,7 @@ results_label = tk.Label(
 
 results_label.pack(anchor="w", padx=30, pady=(10, 5))
 
-
+# Risk score and classification cards
 risk_frame = tk.Frame(
     window,
     bg="#F1F5F9"
@@ -367,7 +373,7 @@ results_output.tag_configure(
     foreground="#10243A"
 )
 
-# Disclaimer label - Explains the limitations
+# Application disclaimer
 disclaimer_label = tk.Label(
     window,
     text="Analysis does not guarantee that an email is safe or malicious.",
@@ -379,6 +385,7 @@ disclaimer_label = tk.Label(
 
 disclaimer_label.pack(pady=(0, 15))
 
+# Configure keyboard shortcuts
 def analyze_shortcut(event):
     analyze_email()
     return "break"
@@ -389,5 +396,5 @@ if window.tk.call("tk", "windowingsystem") == "aqua":
 email_input.bind("<Control-Return>", analyze_shortcut)
 
 email_input.focus_set()
-# window.mainloop() - Always at the bottom
+# Start the graphical application
 window.mainloop()
