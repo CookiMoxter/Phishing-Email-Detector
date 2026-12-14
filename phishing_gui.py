@@ -60,7 +60,7 @@ def analyze_email():
         fg=risk_color
     )
 
-# Detailed analysis results
+    # Detailed analysis results
     results_output.config(state=tk.NORMAL)
     results_output.delete("1.0", tk.END)
 
@@ -348,6 +348,7 @@ risk_label = tk.Label(
 
 risk_label.pack(pady=(0, 10))
 
+# Scrollable analysis results display
 results_output = ScrolledText(
     window,
     height=10,

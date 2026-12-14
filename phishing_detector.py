@@ -151,9 +151,10 @@ def get_recommendation(risk_level):
     elif risk_level == "Medium Risk":
         return "The email contains some potential phishing indicators. Verify the sender's authenticity and avoid clicking on any links or providing sensitive information."
     else:
-        return "The email appears to be a high-risk phishing attempt. Avoid clicking links, downloading attachments, or providing personal information. Consider reporting the email."
+        return "Significant phishing indicators were detected. Avoid clicking links, downloading attachments, or providing personal information. Consider reporting the email."
 
-    
+
+# Handles the command-line interface and displays analysis results
 def main():
     print("Welcome to the Phishing Email Detector!")
     print("---------------------------------")
@@ -174,7 +175,7 @@ def main():
             for keyword in detected_keywords:
                 print("-", keyword)
         else:
-            print("\nNo suspicious keywords detected. The email appears to be safe.")
+            print("\nNo suspicious keywords detected.")
 
         detected_sensitive_info = detect_sensitive_info(email)
 
@@ -185,7 +186,7 @@ def main():
                 print("-", phrase)
 
         else:
-            print("\nNo sensitive information requests detected. The email appears to be safe.")
+            print("\nNo sensitive information requests detected.")
 
         suspicious_urls = detect_suspicious_urls(email)
 
@@ -198,7 +199,7 @@ def main():
                 for reason in reasons:
                     print("-", reason)
         else:
-            print("\nNo suspicious URLs detected. The email appears to be safe.")
+            print("\nNo suspicious URLs detected.")
 
         risk_score = calculate_risk_score(
             detected_keywords,
@@ -216,7 +217,7 @@ def main():
         print("Phishing Risk Level:", risk_level)
         print("\nRecommendation:", recommendation)
         print("----------------------------------")
-        print("Note: A higher score indicates a higher likelihood of the email being a phishing attempt.")
+        print("Note: A higher score indicates more heavily weighted phishing indicators were detected.")
         print("Note: This analysis does not guarantee that the email is safe or malicious.")
         print("----------------------------------")
 
