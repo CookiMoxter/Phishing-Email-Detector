@@ -14,28 +14,65 @@ The application includes a graphical user interface that allows users to paste e
 - README.md — Contains project information and documentation.
 
 
-## How to Run the Application
+## Installation and Setup
 
-1. Ensure Python 3 and Tkinter are available on your computer.
+### Requirements
 
-2. Download or clone the project repository.
+- Python 3
+- Tkinter
+- Git (optional, for cloning the repository)
 
-3. Open the project folder in Visual Studio Code.
+The application uses Python standard library modules.
+No additional third-party Python packages are required.
 
-4. Open the terminal and enter:
+### Clone the Repository
 
-5. python3 phishing_gui.py
+    git clone https://github.com/CookiMoxter/Phishing-Email-Detector.git
 
-6. Paste the email content into the input box.
+Navigate to the project directory:
 
-7. Click Analyze Email to view the results.
+    cd Phishing-Email-Detector
 
-8. Click Clear to reset the application.
+### Run the Application
+
+To launch the graphical interface:
+
+    python3 phishing_gui.py
+
+To run the command-line version:
+
+    python3 phishing_detector.py
+
+
+## How to Use
+
+1. Launch the application.
+2. Paste the email content into the input box.
+3. Click the Analyze Email button.
+4. Review the phishing risk score and classification.
+5. Review the detected indicators and security recommendation.
+6. Click Clear to reset the application and analyze another email.
+
+Users can also press Command + Enter on macOS or
+Control + Enter while inside the email input box.
 
 
 ## Application Preview
 
 ![Phishing Email Detector Interface](application_preview.png)
+
+
+## Project Motivation
+
+Phishing is a common cybersecurity threat that can lead to
+credential theft, unauthorized access, financial losses,
+and data breaches. Individuals may have difficulty
+recognizing suspicious emails, especially when attackers
+use convincing language or misleading links.
+
+This project was developed to promote cybersecurity
+awareness and provide users with a simple tool for
+identifying common phishing indicators.
 
 
 ## Phishing Risk Scoring System
@@ -49,12 +86,7 @@ signs detected within an email.
 | Sensitive information request | 3 |
 | URL warning sign | 2 |
 
-A higher score indicates more potential phishing indicators.
-The scoring system is rule-based and does not guarantee
-that an email is safe or malicious.
-
-
-### Risk Classification
+The total score determines the risk classification.
 
 | Risk Score | Risk Level |
 |---|---|
@@ -63,14 +95,42 @@ that an email is safe or malicious.
 | 7 or higher | High Risk |
 
 The application provides security recommendations based on
-the assigned risk level. These classifications are based on
-predefined rules and are not a guarantee that an email is
-safe or malicious.
+the assigned risk level. The risk score represents detected indicators rather than
+a statistical probability that an email is malicious. 
 
 
 ## Limitations
 
 The application uses predefined rules to identify potential phishing indicators. Legitimate emails may contain suspicious characteristics, while some phishing emails may not contain any detectable indicators. The application does not guarantee that an email is safe or malicious. The risk scoring system is not a verified probability of phishing.
+
+## Software Testing
+
+A total of 24 functional test cases were conducted to
+evaluate the application's functionality, reliability,
+input validation, and graphical interface.
+
+All 24 functional tests passed.
+
+Classification performance was evaluated separately using
+five legitimate and five simulated phishing emails.
+Medium and High Risk classifications were treated as
+positive phishing alerts.
+
+| Performance Metric | Result |
+|--------------------|--------|
+| Functional Test Pass Rate | 100% |
+| Classification Accuracy | 80% |
+| Precision | 80% |
+| Recall | 80% |
+| F1 Score | 80% |
+| Specificity | 80% |
+| False Positive Rate | 20% |
+| False Negative Rate | 20% |
+
+These classification results are based on a small synthetic
+dataset and do not represent verified real-world performance.
+
+Additional testing information is available in [TESTING.md](TESTING.md).
 
 
 ## Technologies and Tools
@@ -85,7 +145,7 @@ The application uses predefined rules to identify potential phishing indicators.
 - Git and GitHub: Used for version control and tracking project progress.
 
 
-## Completed Features
+## Features
 
 - Email input and validation
 - Suspicious keyword and phrase detection
@@ -103,12 +163,20 @@ The application uses predefined rules to identify potential phishing indicators.
 - Testing and debugging
 
 
-## Remaining Development Plans
+## Privacy and Security
 
-- Conduct comprehensive testing using legitimate and simulated phishing emails.
-- Identify and resolve potential bugs.
-- Evaluate the effectiveness of the detection rules and risk scoring system.
-- Complete the final project documentation.
+The application analyzes email content locally and does
+not require an internet connection for its detection
+functions. It does not visit URLs contained within emails
+or transmit email content to external services.
+
+
+## Disclaimer
+
+This application was developed for educational and
+cybersecurity awareness purposes. Its analysis does not
+guarantee that an email is safe or malicious and should
+not replace professional email security solutions.
 
 
 ## Developer
