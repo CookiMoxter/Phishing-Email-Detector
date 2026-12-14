@@ -7,12 +7,13 @@ The program would let a user enter or paste an email and scan it for common sign
 The application includes a graphical user interface that allows users to paste email content and receive detailed analysis results. It also provides security recommendations based on the risk classification. The goal of this project is to help users recognize potential phishing threats and make more informed cybersecurity decisions.
 
 
-## Projet Files
+## Project Files & Additional Documentation
 
 - phishing_detector.py — Contains the phishing detection functions, risk scoring system, and command-line interface.
 - phishing_gui.py — Contains the graphical user interface and displays analysis results.
 - README.md — Contains project information and documentation.
-
+- [User Guide](USER_GUIDE.md) - Provides detailed instructions on application.
+- [Testing Documentation](TESTING.md) - Functional testing results and performance metrics.
 
 ## Installation and Setup
 
@@ -129,8 +130,6 @@ positive phishing alerts.
 
 These classification results are based on a small synthetic
 dataset and do not represent verified real-world performance.
-
-Additional testing information is available in [TESTING.md](TESTING.md).
 
 
 ## Technologies and Tools
